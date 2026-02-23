@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="card p-4 text-dark">
+<h2>Welcome {{data[0]}}</h2>
+
+<div class="row text-center mt-3">
+<div class="col"><h4>{{data[1]}}</h4><p>Total Solved</p></div>
+<div class="col"><h4>{{data[2]}}</h4><p>Easy</p></div>
+<div class="col"><h4>{{data[3]}}</h4><p>Medium</p></div>
+<div class="col"><h4>{{data[4]}}</h4><p>Hard</p></div>
+</div>
+
+<hr>
+
+<h4>Practice Questions</h4>
+
+<table class="table">
+<tr><th>Title</th><th>Difficulty</th><th></th></tr>
+
+{% for q in questions %}
+<tr>
+<td>{{q[1]}}</td>
+<td>{{q[2]}}</td>
+<td><a href="/solve/{{q[0]}}" class="btn btn-success btn-sm">Mark Solved</a></td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

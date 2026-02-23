@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="card p-4 text-dark">
+<h2>Student Performance</h2>
+
+<table class="table">
+<tr><th>Name</th><th>College</th><th>Questions Solved</th></tr>
+
+{% for s in students %}
+<tr>
+<td>{{s[0]}}</td>
+<td>{{s[1]}}</td>
+<td><b>{{s[2]}}</b></td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}
